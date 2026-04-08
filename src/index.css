@@ -1,0 +1,270 @@
+:root {
+  --bluegreen: rgb(36 186 161);
+  --bluegreenDark: rgb(26, 107, 94);
+  --bluegreenLight: rgb(23, 225, 192);
+  --navbarWidth: 12%;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  scroll-behavior: smooth;
+}
+.Navbar {
+  width: var(--navbarWidth);
+  background-color: #003262;
+  background-color: #008fff;
+  background-color: #e1e5ea;
+  height: 100dvh;
+  display: block;
+  position: fixed;
+  display: grid;
+  container-type: inline-size;
+  user-select: none;
+  border-radius: 0 5px 5px 0;
+}
+
+.Navbar > div:first-of-type {
+  margin-top: 0.9rem;
+}
+.Navbar > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  /* border: 1px solid; */
+}
+
+/* .dropdown-menu > a{
+  
+} */
+@keyframes slide {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.Navbar div button {
+  padding: 0.5rem 1rem;
+  margin: 0 auto;
+  width: min-content;
+  color: crimson;
+  background:rgba(220, 20, 60, 0);
+  border: 2px solid red;
+  font-weight: bold;
+  font-size: 1.2rem;
+  border-radius: 7px;
+  margin-top: auto;
+  margin-bottom: 2rem;
+  transition: all ease-in-out 0.3s;
+  text-transform: uppercase;
+}
+.Navbar div button:hover {
+  background-color: crimson;
+  color: #fff;
+  box-shadow: 0 0 0 5px rgba(187, 7, 43, 0.3);
+  border: 2px solid transparent;
+  
+  
+}
+.Navbar > div a {
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 0.5rem 0;
+  transition: all 0.2s ease-in;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  border-radius: 7px;
+  width: 90%;
+  padding-left: 0.71rem;
+  transition: all 0.3s ease-in-out;
+}
+.Navbar a.active {
+  color: #2b34b1 !important;
+  color: #008fff !important;
+  background-color: #fff;
+  border-radius: 7px;
+  /* box-shadow: 0 2px 4px  #aaa; */
+  /* width: 98%; */
+  margin: 0 auto;
+}
+.Navbar a,.dropdown span{
+  color: #F5F5F5 !important;
+  color: #424445 !important;
+  margin:  0 auto;
+
+}
+a:hover, .dropdown span:hover{
+  color: #008fff !important;
+  background-color: #f7f7f7;
+}
+.Navbar div a .icon {
+  vertical-align: middle;
+  font-size: 1.2rem;
+  background-color: transparent;
+}
+
+.dropdown {
+  width: 100%;
+  transition: all ease-in-out 0.2s;
+}
+.dropdown a{
+  margin: 0.2rem 0;
+  width: 100% !important;
+}
+
+.dropdown .dropdown-title {
+  font-weight: 500;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  
+  
+}
+.dropdown .dropdown-title span {
+  width: 90%;
+  border-radius: 5px;
+  padding: 0.5rem;
+  margin: 0 auto;
+  position: relative;
+  /* border: 1px solid; */
+}
+.dropdown .dropdown-title span .arrow {
+  position: absolute;
+  right: 0;
+}
+.dropdown .dropdown-title .icon {
+  vertical-align: bottom;
+  font-size: 1.2rem;
+}
+.dropdown-title span .icon {
+  margin-right: 0.5rem;
+}
+.dropdown .dropdown-menu {
+  width: 90%;
+  margin: 0 auto;
+  visibility: visible;
+  transition: all ease-in-out 1.2s;
+  animation: slide 0.5s ease-in-out forwards;
+  opacity: 1;
+  /* border: 1px solid;   */
+}
+
+
+.Main {
+  margin-left: var(--navbarWidth);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.5)), url("/main.jpg");
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  min-height: 100dvh;
+  
+}
+.loader {
+  background-color: rgb(255, 255, 255);
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 2rem;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.spinner {
+  aspect-ratio: 1/1 !important;
+  width: 80px;
+  border-radius: 8px;
+  animation: spin 3s infinite linear;
+}
+
+@keyframes spin {
+  0% {
+    border-color: #008080;
+    border: 20px solid #008080;
+  }
+  20% {
+    border: 2px solid;
+    border-right: 20px solid #008080;
+    border-top: 20px solid #008080;
+  }
+  40% {
+    border: 2px solid;
+    border-top: 20px solid #008080;
+    border-left: 20px solid #008080;
+  }
+  60% {
+    border: 2px solid;
+    border-left: 20px solid #008080;
+    border-bottom: 20px solid #008080;
+  }
+  80% {
+    border: 2px solid;
+    border-bottom: 20px solid #008080;
+    border-right: 20px solid #008080;
+  }
+  100% {
+    transform: rotate(1turn);
+    border-color: #008080;
+    border: 20px solid #008080;
+    border-right: 20px solid #008080;
+    border-top: 20px solid #008080;
+  }
+}
+
+.pie-chart {
+  margin-bottom: 2rem;
+  height: 70dvh;
+  display: block;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.hover {
+  transition: all ease-in-out 0.2s;
+}
+.hover:hover {
+  transform: scale(1.1);
+  transition: all ease-in-out 0.2s;
+}
+input[type="date"] {
+  text-transform: uppercase;
+}
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Remove arrows in Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+table {
+  border-collapse: collapse;
+}
+table thead tr th {
+  text-transform: uppercase !important;
+}
+
+input:focus {
+  border-color: royalblue !important;
+}
+input::placeholder {
+  text-transform: capitalize;
+}
+label{
+  text-transform: capitalize !important;
+}
